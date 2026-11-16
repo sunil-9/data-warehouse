@@ -122,19 +122,18 @@ const chartBase = () => ({
     T(s, t, { x: M + 0.85, y, w: 4.45, h: 0.6, fontSize: 15, valign: "middle" });
   }
   const rqs = [
-    ["Significant factors", "Which factors are most associated with CVD?"],
+    ["Significant factors", "Which factors are linked to CVD, and which drive predictions?"],
     ["Demographics", "Do age and gender relate to CVD?"],
     ["Lifestyle", "Do smoking, alcohol and activity relate to CVD?"],
-    ["Predictive value", "Which variables drive model predictions?"],
     ["Model choice", "Can ML predict CVD, and which model balances accuracy and interpretability?"],
   ];
   rqs.forEach(([h, q], i) => {
-    const y = 1.6 + i * 1.04;
+    const y = 1.6 + i * 1.38;
     card(s, 6.5, y, 6.23, 0.88, `RQ${i + 1} card`);
-    T(s, `RQ${i + 1}`, { x: 6.75, y, w: 0.9, h: 0.88, fontSize: 20, bold: true, color: i === 4 ? C.accent1 : C.accent2, fontFace: THEME.headFontFace, valign: "middle" });
+    T(s, `RQ${i + 1}`, { x: 6.75, y, w: 0.9, h: 0.88, fontSize: 20, bold: true, color: i === rqs.length - 1 ? C.accent1 : C.accent2, fontFace: THEME.headFontFace, valign: "middle" });
     T(s, [{ text: h, options: { bold: true, color: C.text2, breakLine: true } }, { text: q, options: { fontSize: 14 } }], { x: 7.75, y, w: 4.8, h: 0.88, fontSize: 15, valign: "middle" });
   });
-  s.addNotes("Two objectives: understand risk factors and build predictive models. The five research questions come from the brief's examples and from the literature survey in the report. RQ5 is about the trade-off between a simple, explainable model and a more complex one.");
+  s.addNotes("Two objectives: understand risk factors and build predictive models. The four research questions come from the brief's examples and from the literature survey in the report. RQ4 is about the trade-off between a simple, explainable model and a more complex one.");
 
   // ===== 3. Dataset =====
   pres.addSection({ title: "Data" });
@@ -356,16 +355,15 @@ const chartBase = () => ({
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Conclusions" });
   head(s, "Conclusions", "Answers to the research questions");
   const ans = [
-    ["Significant factors", "Systolic and diastolic BP, age, cholesterol, BMI and glucose (all p < 0.001)"],
+    ["Significant factors", "BP, age, cholesterol, BMI, glucose (all p < 0.001); systolic BP drives the models"],
     ["Demographics", "Age strongly linked (24% → 67%); gender not significant"],
     ["Lifestyle", "Activity weakly protective; smoking and alcohol effects tiny and likely biased"],
-    ["Predictive value", "Systolic BP, age and cholesterol provide nearly all predictive power"],
     ["Model choice", "~73% accuracy, ROC-AUC 0.80; RF and MLP tie, so the simpler Random Forest is chosen"],
   ];
   ans.forEach(([h, t], i) => {
-    const y = 1.6 + i * 1.03;
+    const y = 1.6 + i * 1.38;
     card(s, M, y, 8.4, 0.88, `RQ${i + 1} answer card`);
-    T(s, `RQ${i + 1}`, { x: M + 0.25, y, w: 0.85, h: 0.88, fontSize: 20, bold: true, color: i === 4 ? C.accent1 : C.accent2, fontFace: THEME.headFontFace, valign: "middle" });
+    T(s, `RQ${i + 1}`, { x: M + 0.25, y, w: 0.85, h: 0.88, fontSize: 20, bold: true, color: i === ans.length - 1 ? C.accent1 : C.accent2, fontFace: THEME.headFontFace, valign: "middle" });
     T(s, h, { x: M + 1.15, y, w: 2.15, h: 0.88, fontSize: 16, bold: true, color: C.text2, valign: "middle" });
     T(s, t, { x: M + 3.35, y, w: 4.9, h: 0.88, fontSize: 14, valign: "middle" });
   });
@@ -376,7 +374,7 @@ const chartBase = () => ({
     { text: "Random Forest", options: { fontSize: 30, bold: true, color: C.background1, fontFace: THEME.headFontFace } },
   ], { x: 9.6, y: 3.0, w: 2.9, h: 1.5, valign: "top" });
   T(s, "Chosen by the one-SE rule. Use Logistic Regression when explanation matters most.", { x: 9.6, y: 4.6, w: 2.9, h: 1.6, fontSize: 15, color: C.background1 });
-  s.addNotes("Summarise each answer in one sentence. Emphasise RQ5: the neural network adds nothing over Random Forest, and both gain only about 0.01 ROC-AUC over Logistic Regression, so a simpler, explainable model is the defensible choice.");
+  s.addNotes("Summarise each answer in one sentence. Emphasise RQ4: the neural network adds nothing over Random Forest, and both gain only about 0.01 ROC-AUC over Logistic Regression, so a simpler, explainable model is the defensible choice.");
 
   // ===== 11. Implications / limitations / future =====
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Conclusions" });
@@ -425,7 +423,7 @@ const chartBase = () => ({
   T(s, "Questions?", { x: 8.6, y: 1.9, w: 4.13, h: 1.4, fontSize: 48, bold: true, color: C.background1, fontFace: THEME.headFontFace, align: "right", valign: "middle" });
   T(s, "Notebook ready to run live", { x: 8.6, y: 3.3, w: 4.13, h: 0.4, fontSize: 16, color: C.accent5, align: "right" });
   ecg(s, 0, 5.4, W, 1.25, HEX.accent1, 3, "closing ECG trace");
-  s.addNotes("Recap the three takeaways, then invite questions. Be ready to open the notebook and run cells: load_data, the quality audit, clean(), the split assertion, the selection rule and the model comparison. The full notebook runs in about 2 minutes on the CPU.");
+  s.addNotes("Recap the three takeaways, then invite questions. Be ready to open the notebook and run cells: load_data, the quality audit, clean(), the split assertion, the selection rule and the model comparison. A full Restart and Run All takes about 14 minutes on the CPU because of hyperparameter tuning, so in the viva show the already-executed outputs and run only the quick cells (loading, audit, clean(), split check) live.");
 
   await pres.writeFile({ fileName: OUT });
   await applyTheme(OUT, THEME);

@@ -4,12 +4,13 @@
 
 ## Submission files
 
-Submit only:
+Submit these three files (as the brief requires):
 
 1. `NIT6160_Cardio_Project.ipynb`
 2. `NIT6160_Cardio_Project_Report.docx`
+3. `NIT6160_Cardio_Project_Presentation.pptx`
 
-The notebook is the single analysis implementation. It contains the full code and embedded outputs; it does not import repository modules. If `cardio_train.csv` is not beside the notebook, it downloads the public dataset from an immutable GitHub commit and checks SHA-256. Internet access is therefore needed to rerun without a local CSV. No CSV, figures folder, source folder, JSON, ZIP or whole project needs to be submitted. The brief separately lists a presentation; these two deliverables follow the current requested file scope.
+The notebook is the single analysis implementation. It contains the full code and embedded outputs; it does not import repository modules. If `cardio_train.csv` is not beside the notebook, it downloads the public dataset from an immutable GitHub commit and checks SHA-256. Internet access is therefore needed to rerun without a local CSV. No CSV, figures folder, source folder, JSON, ZIP or whole project needs to be submitted.
 
 ## Reproduce
 
